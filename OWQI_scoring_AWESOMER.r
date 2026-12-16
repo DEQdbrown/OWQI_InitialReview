@@ -82,9 +82,9 @@ require(ggplot2)
 ## set working 
 setwd("//deqlab1/WQM/OWQI/R/Final")
 
-source("//deqlab1/WQM/OWQI/R/Final/FUNCTION_owqi.calc_AWESOMER.r")
-source("//deqlab1/WQM/OWQI/R/Final/FUNCTION_owqi.plot_Lesley_is_needy.r")    # For Lesley's 
-source("//deqlab1/WQM/OWQI/R/Final/FUNCTION_owqi.plot.AWESOMER.r")
+source("https://raw.githubusercontent.com/DEQdbrown/OWQI_InitialReview/refs/heads/main/FUNCTION_owqi.calc_AWESOMER.r")
+source("https://raw.githubusercontent.com/DEQdbrown/OWQI_InitialReview/refs/heads/main/FUNCTION_owqi.plot_Lesley_is_needy.r")    # For Lesley's 
+source("https://raw.githubusercontent.com/DEQdbrown/OWQI_InitialReview/refs/heads/main/FUNCTION_owqi.plot.AWESOMER.r")
 
 options(scipen = 100)
 
