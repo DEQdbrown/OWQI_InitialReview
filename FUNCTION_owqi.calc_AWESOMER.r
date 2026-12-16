@@ -26,7 +26,7 @@ selectClosestToMidpoint <- function(x){
   ddply(xd, .(midpoint), f)
 }
 
-source('FUNCTION_seaKen.wZ.R')
+source("https://raw.githubusercontent.com/DEQdbrown/OWQI_InitialReview/refs/heads/main/FUNCTION_seaKen.wZ.r")
 # source("C:/Users/dbrown/OneDrive - Oregon/Documents/OWQI_InitialReview/FUNCTION_seaKen.wZ_test.r") # added 4/22/26
 # params <- c("temp", "d_o", "do_sat", "bod", "ph", "nh3", "no2", "p", "ecoli") # added 4/22/26
 # results <- seaKen.wZ_test(chem, params) # added 4/22/26
