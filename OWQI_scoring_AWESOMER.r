@@ -25,11 +25,11 @@
 # set ending water year (endWY) for data set
 # set min/max dates (start.date, end.date) and water year range (WY,range)
 # set filename for the data source with all raw data for all sites for all years. MUST BE a .csv file.
-endWY      <- 2025                                   #the ending water year
-start.date <- "2016/10/01"                           #min date for 10yr calcs
-end.date   <- "2025/09/30"                           #max date for 10yr calcs
-WY.range   <- "2016-2025"                            #set 'Water Year' based on min/max dates
-filename   <- "//deqlab1/WQM/OWQI/R/Final/InitialDataProcessing/DATA_WY1980_WY2025_ALLDATA.csv"       #filename of the raw data for all sites for all years. MUST BE .csv
+endWY      <- 2026                                   #the ending water year
+start.date <- "2017/10/01"                           #min date for 10yr calcs
+end.date   <- "2026/09/30"                           #max date for 10yr calcs
+WY.range   <- "2017-2026"                            #set 'Water Year' based on min/max dates
+filename   <- "//deqlab1/WQM/OWQI/R/Final/InitialDataProcessing/DATA_WY1980_WY2026_ALLDATA.csv"       #filename of the raw data for all sites for all years. MUST BE .csv
 
 #   !!!!!         !!!!!!!!          !!!!!!        !!!!!!!!!!
 #   !!!!!         !!!!!!!!          !!!!!!        !!!!!!!!!!
@@ -80,11 +80,12 @@ require(reshape2)
 require(ggplot2)
 
 ## set working 
-setwd("//deqlab1/WQM/OWQI/R/Final")
+setwd("//deqlab1/WQM/OWQI/R/Final/db_test")
 
 source("https://raw.githubusercontent.com/DEQdbrown/OWQI_InitialReview/refs/heads/main/FUNCTION_owqi.calc_AWESOMER.r")
 source("https://raw.githubusercontent.com/DEQdbrown/OWQI_InitialReview/refs/heads/main/FUNCTION_owqi.plot_Lesley_is_needy.r")    # For Lesley's 
 source("https://raw.githubusercontent.com/DEQdbrown/OWQI_InitialReview/refs/heads/main/FUNCTION_owqi.plot.AWESOMER.r")
+source("https://raw.githubusercontent.com/DEQdbrown/OWQI_InitialReview/refs/heads/main/FUNCTION_seaKen.wZ.r")
 
 options(scipen = 100)
 
@@ -96,15 +97,15 @@ options(scipen = 100)
 
 # import data
 # if there are NAs in any of the columns of this import file, then you will get this message "Error in data.frame: arguments imply differing number of rows"
-chem<-read.csv("//deqlab1/WQM/OWQI/R/Final/InitialDataProcessing/DATA_WY1980_WY2025_ALLDATA.csv", fileEncoding="UTF-8-BOM")
+chem<-read.csv("//deqlab1/WQM/OWQI/R/Final/InitialDataProcessing/DATA_WY1980_WY2026_ALLDATA.csv", fileEncoding="UTF-8-BOM")
 
-endwy<-2025  # LAM 2/11/2020 - don't use quotes and create a folder for the water year in the 30yr graphs folder
+endwy<-2026  # LAM 2/11/2020 - don't use quotes and create a folder for the water year in the 30yr graphs folder
 
 owqi.calc(chem, 
-          min.d<-"2016/10/01",                 
-          max.d<-"2025/09/30",                 
-          WY="2016-2025",                         
-          End.YR="2025"                          
+          min.d<-"2017/10/01",                 
+          max.d<-"2026/09/30",                 
+          WY="2017-2026",                         
+          End.YR="2026"                          
           )
 
 #   This generates the message "There were 50 or more warnings (use warnings() to see the first 50)
