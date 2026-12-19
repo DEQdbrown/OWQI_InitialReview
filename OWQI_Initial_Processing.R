@@ -7,8 +7,8 @@
 ### to review a dataframe. For more info see details in code.                ###
 ################################################################################
 
-#install.packages("devtools")
-#devtools::install_github("TravisPritchardODEQ/AWQMSdata",dependencies = TRUE, force = TRUE, upgrade = FALSE)
+install.packages("devtools")
+devtools::install_github("TravisPritchardODEQ/AWQMSdata",dependencies = TRUE, force = TRUE, upgrade = FALSE)
 
 ### Load tools and packages necessary for this script
 library(tidyverse)
@@ -26,8 +26,8 @@ options(scipen = 999)
 setwd("//deqlab1/WQM/OWQI/R/Final/InitialDataProcessing")
 
 ### Set the data window by changing these dates each new water year 
-Start_Date <- '2024-10-01' 
-End_Date <- '2025-09-30'
+Start_Date <- '2025-10-31' 
+End_Date <- '2025-11-30'
 WaterYear <- 2025
 LastWaterYear <- 2024
 
@@ -516,7 +516,7 @@ ParamComp <- Raw_Data %>%
     Char_Name == "Ammonia" ~ "NH3",
     Char_Name == "pH" ~ "pH")) %>%
   group_by(Char_Name, DQL) %>%
-  filter(DQL != 'D') %>%
+  #filter(DQL != 'D') %>%
   summarise(count = n(), .groups = 'drop')
 
 # Calculate the percent of A and B data for each parameter
